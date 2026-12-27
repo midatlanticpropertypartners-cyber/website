@@ -96,6 +96,50 @@ footer .col{display:flex;flex-direction:column;gap:7px}
 .sticky-call .t{background:var(--navy);color:#fff}
 @media(max-width:760px){.sticky-call{display:flex}section{padding:54px 0}.hero .inner{padding:60px 0 56px}}
 </style>
+
+<style>
+.hero h1 .hl{color:var(--yellow)}
+.hero .bg{animation:heroZoom 18s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.marquee{background:var(--navy);color:#fff;overflow:hidden;padding:13px 0;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.86rem}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:scroll 26s linear infinite;white-space:nowrap}
+.marquee span b{color:var(--yellow)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.picker{margin-top:38px;background:var(--navy2);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:28px}
+.picker h3{font-size:1.35rem;margin-bottom:6px}
+.picker p{color:#b9cbdd;margin-bottom:20px}
+.loadbtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.loadbtns button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);padding:11px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-size:.98rem;transition:all .2s}
+.loadbtns button.active{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.trailer{height:86px;border:3px solid rgba(255,255,255,.5);border-radius:12px;position:relative;overflow:hidden;background:rgba(255,255,255,.06);margin-bottom:18px}
+.trailer .fill{position:absolute;left:0;top:0;bottom:0;width:50%;background:repeating-linear-gradient(45deg,var(--yellow) 0 18px,#f0b400 18px 36px);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.trailer .tlabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55);font-size:.85rem}
+.pickrow{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.pickprice{font-size:2.6rem;font-weight:800;color:var(--yellow);line-height:1}
+.pickdesc{color:#b9cbdd;max-width:420px}
+.pickrow .btn{margin-left:auto}
+@media(max-width:640px){.pickrow .btn{margin-left:0}}
+.pair .imgs.slider{position:relative;display:block;height:260px;overflow:hidden;--pos:50%}
+.pair .imgs.slider figure{position:absolute;inset:0}
+.pair .imgs.slider img{width:100%;height:100%;object-fit:cover}
+.pair .imgs.slider figure:last-of-type{clip-path:inset(0 0 0 var(--pos))}
+.pair .imgs.slider .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:var(--yellow);transform:translateX(-50%);pointer-events:none;z-index:3}
+.pair .imgs.slider .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--yellow);color:var(--navy);font-weight:800;font-size:.8rem;padding:7px 10px;border-radius:999px;white-space:nowrap}
+.pair .imgs.slider input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.quote{background:var(--card);border-radius:20px;box-shadow:0 8px 34px rgba(10,31,51,.1);padding:34px;display:grid;grid-template-columns:1fr 1.2fr;gap:34px}
+@media(max-width:820px){.quote{grid-template-columns:1fr;padding:26px}}
+.quote h2{margin-bottom:10px}.quote .left p{color:var(--muted);margin-bottom:18px}
+.quote .left .big{font-size:1.5rem;font-weight:800;color:var(--navy)}
+form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.qf label{font-weight:700;font-size:.88rem;color:var(--navy);display:flex;flex-direction:column;gap:6px}
+form.qf .full{grid-column:1/-1}
+form.qf input,form.qf select,form.qf textarea{font:inherit;padding:13px 14px;border:2px solid #dde6ee;border-radius:12px;background:#fff;color:var(--ink)}
+form.qf input:focus,form.qf select:focus,form.qf textarea:focus{outline:none;border-color:var(--yellow)}
+form.qf button{grid-column:1/-1;border:none;cursor:pointer;font:inherit}
+.qnote{grid-column:1/-1;color:var(--muted);font-size:.88rem;text-align:center}
+</style>
 </head>
 <body>
 <header>
@@ -116,11 +160,11 @@ footer .col{display:flex;flex-direction:column;gap:7px}
   <img class="bg" src="hero.jpg" alt="Loaded Mid-Atlantic Property Partners trailer on a job in Anne Arundel County">
   <div class="wrap"><div class="inner">
     <div class="eyebrow">Licensed &amp; Insured · Free Estimates</div>
-    <h1>Junk removal in Anne Arundel County — done fast, priced fair.</h1>
-    <p>Attic, garage, basement and estate cleanouts, furniture and appliance removal, hot tub, shed and playset demolition. We do all the lifting, loading and hauling — you just point.</p>
+    <h1>You point. <span class="hl">We haul it away.</span></h1>
+    <p>Junk removal in Anne Arundel County, MD — attic, garage, basement and estate cleanouts, furniture and appliance removal, hot tub, shed and playset demolition. We do all the lifting, loading and hauling.</p>
     <div class="cta">
       <a class="btn btn-y" href="tel:+14432484032">Call 443-248-4032</a>
-      <a class="btn btn-o" href="sms:+14432484032">Text us a photo</a>
+      <a class="btn btn-o" href="#quote">Get a free quote</a>
     </div>
   </div></div>
 </div>
@@ -129,7 +173,7 @@ footer .col{display:flex;flex-direction:column;gap:7px}
   <span>★ 5.0 on Google</span><span>Licensed &amp; insured</span><span>Free estimates</span><span>Open 7 days · 7am–7pm</span><span>Locally owned</span>
 </div></div>
 
-<section id="services"><div class="wrap">
+<div class="marquee"><div class="track"><span>Attic Cleanouts <b>★</b></span><span>Garage Cleanouts <b>★</b></span><span>Estate Cleanouts <b>★</b></span><span>Furniture Removal <b>★</b></span><span>Hot Tub Removal <b>★</b></span><span>Shed Demolition <b>★</b></span><span>Playset Teardown <b>★</b></span><span>Commercial Cleanouts <b>★</b></span><span>Free Estimates <b>★</b></span><span>Attic Cleanouts <b>★</b></span><span>Garage Cleanouts <b>★</b></span><span>Estate Cleanouts <b>★</b></span><span>Furniture Removal <b>★</b></span><span>Hot Tub Removal <b>★</b></span><span>Shed Demolition <b>★</b></span><span>Playset Teardown <b>★</b></span><span>Commercial Cleanouts <b>★</b></span><span>Free Estimates <b>★</b></span></div></div><section id="services"><div class="wrap">
   <h2>What we haul</h2>
   <p class="sub">Residential and commercial cleanouts of just about anything — from a single couch to a full property. If it fits in the trailer, we'll take it.</p>
   <div class="grid">
@@ -155,7 +199,25 @@ footer .col{display:flex;flex-direction:column;gap:7px}
     <div class="price"><div class="amt">$500</div><div class="lbl">Full Load</div></div>
     <div class="price"><div class="amt">$150+</div><div class="lbl">Garage Clean-Outs</div><div class="note">Typically $150–$1,000+ by volume</div></div>
   </div>
-  <p class="fine">Not sure how much you have? Text a photo to <a href="sms:+14432484032" style="color:var(--yellow);font-weight:700">443-248-4032</a> and we'll give you a free estimate.</p>
+  
+  <div class="picker">
+    <h3>Pick your load size</h3>
+    <p>Tap a size to see what it costs. Not sure? Most jobs are smaller than people think — text us a photo and we'll size it for free.</p>
+    <div class="loadbtns" id="loadbtns">
+      <button data-load="Single item" data-price="80" data-fill="12" data-desc="One couch, mattress, appliance or similar single item.">Single Item</button>
+      <button data-load="Quarter load" data-price="125" data-fill="25" data-desc="A few items — great for a small room or a handful of furniture.">¼ Load</button>
+      <button class="active" data-load="Half load" data-price="175" data-fill="50" data-desc="Our most popular size — a room's worth of junk or a partial garage.">½ Load</button>
+      <button data-load="Three-quarter load" data-price="200" data-fill="75" data-desc="A big cleanout — most of a garage, basement or attic.">¾ Load</button>
+      <button data-load="Full load" data-price="500" data-fill="100" data-desc="The whole trailer — estate cleanouts and the biggest jobs.">Full Load</button>
+    </div>
+    <div class="trailer"><div class="fill" id="trailerfill"></div><div class="tlabel" id="trailerlabel">Half load</div></div>
+    <div class="pickrow">
+      <div class="pickprice" id="pickprice">$175</div>
+      <div class="pickdesc" id="pickdesc">Our most popular size — a room's worth of junk or a partial garage.</div>
+      <a class="btn btn-y" id="pickcta" href="sms:+14432484032?&body=Hi!%20I%27d%20like%20a%20free%20estimate%20for%20a%20half%20load%20junk%20removal.">Book this size</a>
+    </div>
+  </div>
+<p class="fine">Not sure how much you have? Text a photo to <a href="sms:+14432484032" style="color:var(--yellow);font-weight:700">443-248-4032</a> and we'll give you a free estimate.</p>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -235,6 +297,38 @@ footer .col{display:flex;flex-direction:column;gap:7px}
   <details><summary>Do you do demolition?</summary><p>Yes — hot tubs, sheds and playsets are torn down and hauled away, debris included.</p></details>
 </div></section>
 
+
+<section id="quote" style="padding-top:0"><div class="wrap">
+  <div class="quote">
+    <div class="left">
+      <h2>Book your pickup</h2>
+      <p>Tell us what needs to go and we'll text you back with a free, upfront price. No obligation, no pressure.</p>
+      <p class="big">443-248-4032</p>
+      <p>Open 7 days a week, 7am–7pm<br>Serving all of Anne Arundel County, MD</p>
+    </div>
+    <form class="qf" id="quoteform">
+      <label>Your name<input name="name" type="text" placeholder="First name" autocomplete="name"></label>
+      <label>Your town<input name="town" type="text" placeholder="Severna Park"></label>
+      <label>What do you need?
+        <select name="service">
+          <option>Junk removal</option><option>Attic cleanout</option><option>Garage cleanout</option>
+          <option>Basement cleanout</option><option>Estate / whole-home cleanout</option>
+          <option>Furniture / appliance removal</option><option>Hot tub removal</option>
+          <option>Shed demolition</option><option>Playset teardown</option>
+          <option>Yard / construction debris</option><option>Commercial cleanout</option>
+        </select></label>
+      <label>Load size
+        <select name="load">
+          <option>Not sure — help me size it</option><option>Single item ($80)</option>
+          <option>Quarter load ($125)</option><option>Half load ($175)</option>
+          <option>Three-quarter load ($200)</option><option>Full load ($500)</option>
+        </select></label>
+      <label class="full">What needs to go?<textarea name="details" rows="3" placeholder="e.g. Old couch, treadmill and about 10 boxes in the garage"></textarea></label>
+      <button class="btn btn-y" type="submit">Text this to 443-248-4032 →</button>
+      <div class="qnote">Opens your texting app with everything filled in — just hit send. Prefer email? <a href="mailto:midatlanticpropertypartners@gmail.com" style="font-weight:700">midatlanticpropertypartners@gmail.com</a></div>
+    </form>
+  </div>
+</div></section>
 <section class="final"><div class="wrap">
   <h2>Ready to reclaim your space?</h2>
   <p>Get a free estimate today. Call or text a photo of your junk and we'll take it from there.</p>
@@ -266,5 +360,54 @@ footer .col{display:flex;flex-direction:column;gap:7px}
   <a class="c" href="tel:+14432484032">📞 Call now</a>
   <a class="t" href="sms:+14432484032">💬 Text a photo</a>
 </div>
+
+<script>
+// Load picker
+(function(){
+  var btns=document.querySelectorAll('#loadbtns button');
+  var fill=document.getElementById('trailerfill'),label=document.getElementById('trailerlabel'),
+      price=document.getElementById('pickprice'),desc=document.getElementById('pickdesc'),cta=document.getElementById('pickcta');
+  function set(b){
+    btns.forEach(function(x){x.classList.remove('active')});b.classList.add('active');
+    fill.style.width=b.dataset.fill+'%';label.textContent=b.dataset.load;
+    price.textContent='$'+b.dataset.price;desc.textContent=b.dataset.desc;
+    cta.href='sms:+14432484032?&body='+encodeURIComponent("Hi! I'd like a free estimate for a "+b.dataset.load.toLowerCase()+" junk removal ($"+b.dataset.price+").");
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b)})});
+  var active=document.querySelector('#loadbtns button.active');if(active)set(active);
+})();
+// Before/after sliders
+document.querySelectorAll('.pair .imgs').forEach(function(box){
+  if(box.querySelectorAll('figure').length!==2)return;
+  box.classList.add('slider');
+  var handle=document.createElement('div');handle.className='handle';box.appendChild(handle);
+  var range=document.createElement('input');range.type='range';range.min=0;range.max=100;range.value=50;
+  range.setAttribute('aria-label','Drag to compare before and after');
+  range.addEventListener('input',function(){box.style.setProperty('--pos',range.value+'%')});
+  box.appendChild(range);
+});
+// Quote form -> SMS
+document.getElementById('quoteform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=new FormData(e.target);
+  var lines=["Hi! I'd like a free junk removal estimate."];
+  if(f.get('name'))lines.push("Name: "+f.get('name'));
+  if(f.get('town'))lines.push("Town: "+f.get('town'));
+  lines.push("Service: "+f.get('service'));
+  lines.push("Load size: "+f.get('load'));
+  if(f.get('details'))lines.push("Items: "+f.get('details'));
+  window.location.href='sms:+14432484032?&body='+encodeURIComponent(lines.join('\n'));
+});
+// Scroll reveal
+(function(){
+  var els=document.querySelectorAll('.card,.pair,.step,.price,.review,.quote,details');
+  els.forEach(function(el){el.classList.add('reveal')});
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+  },{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
 </body>
 </html>
